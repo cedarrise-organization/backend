@@ -13,8 +13,14 @@ export const loginController = async (req: Request, res: Response, next: NextFun
       req.headers["user-agent"] as string,
     );
 
-    res.cookie("cedaraccess", response.meta.accessToken, accessCookieOptions);
-    res.cookie("cedarrefresh", response.meta.refreshToken, refreshCookieOptions);
+    res.cookie("cedaraccess", response.meta.accessToken, {
+      ...accessCookieOptions,
+      expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
+    });
+    res.cookie("cedarrefresh", response.meta.refreshToken, {
+      ...refreshCookieOptions,
+      expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
+    });
 
     return successResponse(res, response.code, response.message, response.data, {
       correlationId: (req as any).correlationId,

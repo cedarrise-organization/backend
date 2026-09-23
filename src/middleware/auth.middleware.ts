@@ -27,11 +27,17 @@ export const authenticate = () => async (req: Request, res: Response, next: Next
       const authResponse = await coordinatedRefresh(
         refreshToken,
         (req as any).correlationId,
-        (req.headers["user-agent"] as string),
+        req.headers["user-agent"] as string,
       );
 
-      res.cookie("cedaraccess", authResponse.meta.accessToken, accessCookieOptions);
-      res.cookie("cedarrefresh", authResponse.meta.refreshToken, refreshCookieOptions);
+      res.cookie("cedaraccess", authResponse.meta.accessToken, {
+        ...accessCookieOptions,
+        expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
+      });
+      res.cookie("cedarrefresh", authResponse.meta.refreshToken, {
+        ...refreshCookieOptions,
+        expires: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
+      });
 
       req.user = {
         id: authResponse.meta.sub,
