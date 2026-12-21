@@ -3,6 +3,7 @@ import schedule from "node-schedule";
 import logger from "../configs/logger.config.js";
 import { cacheSet } from "./cache.js";
 import { sendEmail } from "../utils/sendEmail.util.js";
+import { env } from "../configs/env.config.js";
 
 // KEEP BREVO EMAIL API KEY FROM ROTATING
 export async function keepEmailAlive() {
@@ -15,7 +16,7 @@ export async function keepEmailAlive() {
         { async: true },
       );
 
-      const info = await sendEmail(process.env.DEV_EMAIL!.toString(), "KEEP ALIVE", content);
+      const info = await sendEmail(env.DEV_EMAIL, "KEEP ALIVE", content);
 
       if (!info) {
         throw new Error();
@@ -24,7 +25,7 @@ export async function keepEmailAlive() {
       logger.info("[cron] KEEP ALIVE email sent successully");
     } catch (error: any) {
       logger.error("[cron] failed to send KEEP ALIVE email", {
-        email: process.env.DEV_EMAIL!.toString(),
+        email: env.DEV_EMAIL,
         message: error.message,
       });
     }

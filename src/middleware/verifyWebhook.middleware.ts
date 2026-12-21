@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import crypto from "crypto";
+import { env } from "../configs/env.config.js";
 
 export const verifyPaystackHook = async (req: Request, res: Response, next: NextFunction) => {
   const payload = req.body;
@@ -12,7 +13,7 @@ export const verifyPaystackHook = async (req: Request, res: Response, next: Next
   }
 
   const hash = crypto
-    .createHmac("sha512", process.env.PAYSTACK_API_KEY!)
+    .createHmac("sha512", env.PAYSTACK_API_KEY)
     .update(JSON.stringify(payload))
     .digest("hex");
 

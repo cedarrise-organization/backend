@@ -9,8 +9,9 @@ import {
   Sendashonlinelinkemailtype
 } from "../../modules/clientside/sendlinks/sendlinks.schema.js";
 import { GENERAL_EVENTS } from "../../events/general.events.js";
+import { env } from "../../configs/env.config.js";
 
-const FRONTEND_BASEURL = process.env.FRONTEND_BASEURL;
+const FRONTEND_BASEURL = env.FRONTEND_BASEURL;
 export const sendLinkEmail = async (options: Sendlinkemailtype) => {
   const { email, name } = options.body;
   const { program, type } = options.query;
@@ -152,7 +153,7 @@ export const sendPartnerWithUsEmail = async (options: Sendpwsemailtype) => {
   );
 
   const info = await sendEmail(
-    process.env.CEDAR_EMAIL!.toString(),
+    env.CEDAR_EMAIL,
     `${name} wants to Partner with us!`,
     content,
   );
