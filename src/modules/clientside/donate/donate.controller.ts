@@ -10,10 +10,11 @@ import {
   deleteDonationRecords,
   exportDonorsTableToCSV,
 } from "../../../services/clientside/donate.services.js";
+import { env } from "../../../configs/env.config.js";
 
 export const initializeController = async (req: Request, res: Response, next: NextFunction) => {
   const { amount, email, name, supportAreas, comment } = req.body;
-  const callback_url = process.env.PAYSTACK_CALLBACK!;
+  const callback_url = env.PAYSTACK_CALLBACK;
 
   try {
     const response = await initialtize({
@@ -49,7 +50,7 @@ export const verifyViaCallbackController = async (
   next: NextFunction,
 ) => {
   const { reference } = req.qtransformed;
-  const redirect_url = process.env.PAYSTACK_POST_DONATION_REDIRECT_URL!.toString();
+  const redirect_url = env.PAYSTACK_POST_DONATION_REDIRECT_URL;
   try {
     const response = await verifyTransaction(reference);
 

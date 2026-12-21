@@ -2,8 +2,9 @@ import ejs from "ejs";
 import nodemailer from "nodemailer";
 import logger from "../configs/logger.config.js";
 import { BrevoClient, BrevoError } from "@getbrevo/brevo";
+import { env } from "../configs/env.config.js";
 
-const brevo = new BrevoClient({ apiKey: process.env.BREVO_API_KEY!.toString() });
+const brevo = new BrevoClient({ apiKey: env.BREVO_API_KEY });
 
 export const sendEmail = async (
   to: string,
@@ -13,7 +14,7 @@ export const sendEmail = async (
 ) => {
   let html = await ejs.renderFile(
     process.cwd() + "/src/views/layout/template.ejs",
-    { subject, title: subject, content, logourl: process.env.LOGOURL!.toString() },
+    { subject, title: subject, content, logourl: env.LOGOURL },
     { async: true },
   );
 
@@ -21,7 +22,7 @@ export const sendEmail = async (
     const result = await brevo.transactionalEmails.sendTransacEmail({
       subject,
       htmlContent: html,
-      sender: { name, email: process.env.BREVO_EMAIL!.toString() },
+      sender: { name, email: env.BREVO_EMAIL },
       to: [{ email: to }],
     });
 
@@ -51,8 +52,8 @@ const transporter = nodemailer.createTransport({
   port: 465, // Usually, port 465 for SSL or 587 for TLS
   secure: true, // use STARTTLS (upgrade connection to TLS after connecting)
   auth: {
-    user: process.env.SMTP_USER_EMAIL,
-    pass: process.env.SMTP_PASS,
+    user: env.SMTP_USER_EMAIL,
+    pass: env.SMTP_PASS,
   },
 });
 

@@ -3,6 +3,7 @@ import { sendEmail } from "../../../utils/sendEmail.util.js";
 import { Request, Response, NextFunction } from "express";
 import logger from "../../../configs/logger.config.js";
 import ejs from "ejs";
+import { env } from "../../../configs/env.config.js";
 
 export const sendFeedbackMailController = async (
   req: Request,
@@ -18,7 +19,7 @@ export const sendFeedbackMailController = async (
 
   try {
     const info = await sendEmail(
-      process.env.CEDAR_EMAIL!.toString(),
+      env.CEDAR_EMAIL,
       `Feedback submitted by ${email}`,
       content,
     );

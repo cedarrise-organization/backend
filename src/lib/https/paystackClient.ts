@@ -1,13 +1,14 @@
 import { createFetchClient } from "@zayne-labs/callapi";
 import logger from "../../configs/logger.config.js";
+import { env } from "../../configs/env.config.js";
 
 export const callPaystackApi = createFetchClient({
-	baseURL: process.env.PAYSTACK_BASE_URL!,
+	baseURL: env.PAYSTACK_BASE_URL,
 	retryAttempts: 1,
 	throwOnError: true,
 	timeout: 10000,
 	// credentials: "same-origin",
-	auth: process.env.PAYSTACK_API_KEY,
+	auth: env.PAYSTACK_API_KEY,
 	onRequest: (ctx) => {
 		logger.info("Making request to Paystack", {
 			date: new Date(Date.now()),

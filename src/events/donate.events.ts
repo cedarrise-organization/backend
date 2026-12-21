@@ -5,6 +5,7 @@ import logger from "../configs/logger.config.js";
 import db from "../db/db.js";
 import ejs from "ejs";
 import { invalidateCache } from "../utils/cache.util.js";
+import { env } from "../configs/env.config.js";
 
 // DEFINE EVENT NAMES AS CONSTANTS
 export const DONATE_EVENTS = {
@@ -80,7 +81,7 @@ appEvents.on(DONATE_EVENTS.DONATION_MADE, async (data) => {
       { async: true },
     );
 
-    const info = await sendEmail(process.env.CEDAR_EMAIL!.toString(), "New Donation Received", content);
+    const info = await sendEmail(env.CEDAR_EMAIL, "New Donation Received", content);
 
     if (!info) {
       throw new Error();

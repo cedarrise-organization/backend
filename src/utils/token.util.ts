@@ -1,8 +1,9 @@
 import jwt from "jsonwebtoken";
 import { TokenPayload } from "../types/auth.js";
+import { env } from "../configs/env.config.js";
 
-const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET!;
-const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET!;
+const ACCESS_SECRET = env.JWT_ACCESS_SECRET;
+const REFRESH_SECRET = env.JWT_REFRESH_SECRET;
 
 export const generateAccessToken = (user: { id: string; name: string; department: string }) => {
   return jwt.sign(
