@@ -12,7 +12,7 @@ import carouselRouter from "./modules/clientside/carousels/carousels.routes.js";
 import sendlinksRouter from "./modules/clientside/sendlinks/sendlinks.routes.js";
 import feedbackRouter from "./modules/clientside/feedback/feedback.routes.js";
 import donateRouter from "./modules/clientside/donate/donate.routes.js";
-import ashOnlineRouter from "./modules/ashonline/ashonline.routes.js"
+import ashOnlineRouter from "./modules/ashonline/ashonline.routes.js";
 import blogRouter from "./modules/clientside/blog/blog.routes.js";
 import adminRouter from "./modules/admin/admin.routes.js";
 import authRouter from "./modules/auth/auth.routes.js";
@@ -24,6 +24,7 @@ import volunteerRouter from "./modules/volunteer/volunteer.routes.js";
 import outreachRouter from "./modules/outreaches/outreaches.routes.js";
 import dashboardRouter from "./modules/dashboard/dashboard.routes.js";
 import generalRouter from "./modules/general/general.routes.js";
+import healthRouter from "./modules/health/health.routes.js";
 // import featureRouter from "./modules/feature/feature.routes.js";
 import "./events/volunteer.events.js";
 import "./events/general.events.js";
@@ -41,7 +42,12 @@ import "./queues/workers/notifications.worker.js";
 
 const app = express();
 
-const whitelist = [`http://localhost:3002`, `https://cedarrise.vercel.app`, `https://cedarriseinitiative.org`, `https://cedarrise-dev.vercel.app`];
+const whitelist = [
+  `http://localhost:3002`,
+  `https://cedarrise.vercel.app`,
+  `https://cedarriseinitiative.org`,
+  `https://cedarrise-dev.vercel.app`,
+];
 const corsOptions = {
   origin: function (
     origin: string | undefined,
@@ -84,6 +90,7 @@ app.use(requestLogger);
 
 //ROUTES
 /* app.use("/", featureRouter); */
+app.use("/api/v1/health", healthRouter);
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/admin", adminRouter);
 app.use("/api/v1/blogs", blogRouter);
@@ -101,7 +108,6 @@ app.use("/api/v1/forms/tacots", tacotsRouter);
 app.use("/api/v1/forms/outreaches", outreachRouter);
 app.use("/api/v1/forms/capacity-building", capacityRouter);
 app.use("/api/v1/student-profile", studentProfileRouter);
-
 
 // BULL BOARD DASHBOARD. (ADD AUTH N' AUTH IN PRODUCTION)
 app.use("/api/v1/queues", authenticate(), bullBoardAdapter.getRouter());
