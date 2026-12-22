@@ -27,13 +27,13 @@ appEvents.on(DONATE_EVENTS.DONATION_MADE, async (data) => {
 
     logger.info("Donation record created!", {
       email: data.email,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   } catch (error: any) {
     logger.error("Failed to create Donation record", {
       email: data.email,
       message: error.message,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   }
 });
@@ -55,13 +55,13 @@ appEvents.on(DONATE_EVENTS.DONATION_MADE, async (data) => {
 
     logger.info("Thank you email sent successully", {
       // info: info.accepted,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   } catch (error: any) {
     logger.error("Failed to send `Thank you For Your Donation` email", {
       email: data.email,
       message: error.message,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   }
 });
@@ -88,13 +88,13 @@ appEvents.on(DONATE_EVENTS.DONATION_MADE, async (data) => {
     }
 
     logger.info("Donation Record email sent successully", {
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   } catch (error: any) {
     logger.error("Failed to send Donation Record email", {
       email: data.email,
       message: error.message,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   }
 });
@@ -102,9 +102,9 @@ appEvents.on(DONATE_EVENTS.DONATION_MADE, async (data) => {
 // INVALIDATE CACHE DATA ON DONATION MADE
 appEvents.on(DONATE_EVENTS.DONATION_MADE, async (data) => {
   try {
-    await invalidateCache("cedarrise:clientside:donations:*")
+    await invalidateCache("cedarrise:clientside:donations:*");
     logger.info("Donation cache invalidated", {
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   } catch (error: any) {
     logger.error("Failed to invalidate cache data", {
@@ -112,4 +112,4 @@ appEvents.on(DONATE_EVENTS.DONATION_MADE, async (data) => {
       message: error.message,
     });
   }
-})
+});

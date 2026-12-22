@@ -14,7 +14,7 @@ appEvents.on(AUTH_EVENTS.AUTH_LOGIN, async (data) => {
   logger.info("user logged in", {
     email: data.email,
     deviceInfo: data.deviceInfo,
-    correlationId: data.correlationId
+    correlationId: data.correlationId,
   });
 });
 
@@ -24,7 +24,7 @@ appEvents.on(AUTH_EVENTS.AUTH_LOGIN_FAIL, async (data) => {
     email: data.email,
     reason: data.reason,
     deviceInfo: data.deviceInfo,
-    correlationId: data.correlationId
+    correlationId: data.correlationId,
   });
 });
 
@@ -35,7 +35,7 @@ appEvents.on(AUTH_EVENTS.AUTH_REFRESH, async (data) => {
     userName: data.name,
     userDepartment: data.department,
     deviceInfo: data.deviceInfo,
-    correlationId: data.correlationId
+    correlationId: data.correlationId,
   });
 });
 
@@ -45,6 +45,6 @@ appEvents.on(AUTH_EVENTS.AUTH_REFRESH_FAIL, async (data) => {
     userId: data.userId,
     reason: data.reason,
     deviceInfo: data.deviceInfo,
-    correlationId: data.correlationId
+    correlationId: data.correlationId,
   });
 });

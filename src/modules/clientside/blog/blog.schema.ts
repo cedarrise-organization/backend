@@ -28,8 +28,8 @@ export const blogBodySchema = z.object({
 
 export const blogQuerySchema = z.object({
   query: z.object({
-     ...baseQueryBody,
-   }),
+    ...baseQueryBody,
+  }),
 });
 
 export const blogParamSchema = z.object({

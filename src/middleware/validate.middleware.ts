@@ -11,7 +11,7 @@ export const validateRequest =
       query: req.query,
       params: req.params,
       file: req.file,
-      files: req.files
+      files: req.files,
     });
 
     if (!result.success) {

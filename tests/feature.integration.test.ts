@@ -14,7 +14,7 @@ describe("GET /api/v1/feature/test", () => {
     const res = await request(app).get("/api/v1/feature/test");
 
     expect(res.status).toBe(404);
-    expect(res.body.success).toBe(false)
-    expect(res.body.error.code).toBe("NOT_FOUND")
+    expect(res.body.success).toBe(false);
+    expect(res.body.error.code).toBe("NOT_FOUND");
   });
 });

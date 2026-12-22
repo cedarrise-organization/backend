@@ -8,7 +8,7 @@ export const doKeysForThisPatternExist = async (pattern: string): Promise<boolea
   for await (const keys of redisClient.scanIterator({ MATCH: pattern, COUNT: 100 })) {
     for (const key of keys) {
       const data = await redisClient.get(key.toString());
-      
+
       if (data) {
         isExistsArr.push(data);
         break;
@@ -17,10 +17,9 @@ export const doKeysForThisPatternExist = async (pattern: string): Promise<boolea
   }
 
   if (isExistsArr.length > 0) {
-    
     return true;
   }
-  
+
   return false;
 };
 

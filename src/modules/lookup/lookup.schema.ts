@@ -8,4 +8,3 @@ export const exampleQuery = z.object({
     exampleEnum: z.enum(["", "", ""]),
   }),
 });
-

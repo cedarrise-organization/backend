@@ -18,4 +18,3 @@ export const exampleAuthScema = z.object({
       .regex(/[0-9]/, "Must contain a number"),
   }),
 });
-

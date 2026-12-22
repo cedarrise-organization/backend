@@ -3,7 +3,7 @@ import { Request, Response, NextFunction } from "express";
 import {
   sendLinkEmail,
   sendPartnerWithUsEmail,
-  sendAshOnlineEmail
+  sendAshOnlineEmail,
 } from "../../../services/clientside/sendlinks.services.js";
 import { successResponse } from "../../../utils/responseHandler.js";
 
@@ -46,7 +46,6 @@ export const sendPartnerWithUsEmailController = async (
   }
 };
 
-  
 export const sendAshOnlineEmailController = async (
   req: Request,
   res: Response,
@@ -54,7 +53,7 @@ export const sendAshOnlineEmailController = async (
 ) => {
   const { email, name } = req.body;
   try {
-    const response = await sendAshOnlineEmail({body: { email, name }});
+    const response = await sendAshOnlineEmail({ body: { email, name } });
     successResponse(res, response.code, response.message, null, {
       correlationId: (req as any).correlationId,
     });

@@ -1,5 +1,5 @@
 import db from "../db/db.js";
-import { Request } from"express"
+import { Request } from "express";
 import { appEvents } from "../lib/events.js";
 import { conflictError } from "../lib/error.js";
 import { eq, sql, asc, count } from "drizzle-orm";
@@ -22,7 +22,7 @@ export const listUserRoles = async (userId: string) => {
   /// cache
   const key = `cedarrise:lookup:userroles:${userId}`;
   const cacheRes = await cacheGet<any>(key);
-  if (cacheRes) { 
+  if (cacheRes) {
     return {
       code: 200,
       message: `Roles for user ${userId} found successfully`,
@@ -67,7 +67,11 @@ export const roleAction = async (req: Request, userId: string, options: any) => 
       .delete(userroles)
       .where(sql`${userroles.roleId} = ${role_.id} AND ${userroles.userId} = ${userId}`);
 
-    appEvents.emit(ADMIN_EVENTS.REVOKE_ROLE, { role: rolename, userId, correlationId: req.correlationId });
+    appEvents.emit(ADMIN_EVENTS.REVOKE_ROLE, {
+      role: rolename,
+      userId,
+      correlationId: req.correlationId,
+    });
 
     return {
       code: 200,
@@ -86,11 +90,15 @@ export const roleAction = async (req: Request, userId: string, options: any) => 
     .values({
       userId: userId,
       roleId: role_.id,
-      assignedBy: req.user?.name as string
+      assignedBy: req.user?.name as string,
     })
     .onConflictDoNothing();
 
-  appEvents.emit(ADMIN_EVENTS.ASSIGN_ROLE, { role: rolename, userId, correlationId: req.correlationId });
+  appEvents.emit(ADMIN_EVENTS.ASSIGN_ROLE, {
+    role: rolename,
+    userId,
+    correlationId: req.correlationId,
+  });
 
   return {
     code: 200,

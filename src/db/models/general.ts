@@ -81,14 +81,23 @@ export const impactMetrics = p.pgTable(
       .default(sql`uuid_generate_v4()`)
       .notNull(),
     // HOME
-    totalBeneficiaries: p.numeric("total_beneficiaries", { mode: "number" }).default(1193).notNull(),
+    totalBeneficiaries: p
+      .numeric("total_beneficiaries", { mode: "number" })
+      .default(1193)
+      .notNull(),
     communitiesImpacted: p.numeric("communities_impacted", { mode: "number" }).default(7).notNull(),
     yearsOfImpact: p.numeric("years_of_impact", { mode: "number" }).default(3).notNull(),
     volunteersEngaged: p.numeric("volunteers_engaged", { mode: "number" }).default(95).notNull(),
     // ASH
-    ashStudentsEnrolled: p.numeric("ash_students_enrolled", { mode: "number" }).default(50).notNull(),
+    ashStudentsEnrolled: p
+      .numeric("ash_students_enrolled", { mode: "number" })
+      .default(50)
+      .notNull(),
     ashVolunteers: p.numeric("ash_volunteers", { mode: "number" }).default(10).notNull(),
-    ashCommunitiesEngaged: p.numeric("ash_communities_engaged", { mode: "number" }).default(1).notNull(),
+    ashCommunitiesEngaged: p
+      .numeric("ash_communities_engaged", { mode: "number" })
+      .default(1)
+      .notNull(),
     ashImprovedGrades: p.numeric("ash_improved_grades", { mode: "number" }).default(45).notNull(),
     // TACOTS
     tacotsEnrolled: p.numeric("tacots_enrolled", { mode: "number" }).default(20).notNull(),
@@ -96,7 +105,10 @@ export const impactMetrics = p.pgTable(
       .numeric("tacots_currently_in_schools", { mode: "number" })
       .default(19)
       .notNull(),
-    tacotsPartnerSchools: p.numeric("tacots_partner_schools", { mode: "number" }).default(6).notNull(),
+    tacotsPartnerSchools: p
+      .numeric("tacots_partner_schools", { mode: "number" })
+      .default(6)
+      .notNull(),
     tacotsGraduated: p.numeric("tacots_graduated", { mode: "number" }).default(0).notNull(),
     // OUTREACHES
     outreachesCommunitiesEngaged: p
@@ -108,7 +120,10 @@ export const impactMetrics = p.pgTable(
       .default(991)
       .notNull(),
     outreachesPartners: p.numeric("outreaches_partners", { mode: "number" }).default(5).notNull(),
-    outreachesVolunteers: p.numeric("outreaches_volunteers", { mode: "number" }).default(70).notNull(),
+    outreachesVolunteers: p
+      .numeric("outreaches_volunteers", { mode: "number" })
+      .default(70)
+      .notNull(),
     outreachEvents: p.numeric("outreach_events", { mode: "number" }).default(5).notNull(),
     // CAPACITY BUILDING
     capacityParticipantsImpacted: p

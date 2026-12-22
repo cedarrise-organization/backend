@@ -35,13 +35,13 @@ appEvents.on(FEATURE_EVENTS.FEATURE_ACTION, async (data) => {
     }
 
     logger.info("email sent successully", {
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   } catch (error: any) {
     logger.error("Failed to send email", {
       email: data.email,
       message: error.message,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   }
 });

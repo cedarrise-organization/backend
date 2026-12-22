@@ -16,7 +16,10 @@ const sortMap = {
   createdAt: capacityBuildingEvaluation.createdAt,
 } as const;
 
-export const createEvaluation = async (options: CapacitybuildingevaluationbodyType, correlationId: string) => {
+export const createEvaluation = async (
+  options: CapacitybuildingevaluationbodyType,
+  correlationId: string,
+) => {
   const [evaluation] = await db
     .insert(capacityBuildingEvaluation)
     .values({
@@ -67,7 +70,7 @@ export const createEvaluation = async (options: CapacitybuildingevaluationbodyTy
     singleKey: undefined,
     patternKey: `cedarrise:capacity:*`,
     event: "CREATE CAPACITY EVALUATION RECORD",
-    correlationId
+    correlationId,
   });
 
   return {
@@ -133,7 +136,7 @@ export const listAllEvaluation = async (
   orderBy: string,
   search: string,
   sortBy: keyof typeof sortMap,
-  correlationId: string
+  correlationId: string,
 ) => {
   // search
   if (search) {
@@ -170,7 +173,7 @@ export const listAllEvaluation = async (
           limit,
           totalPages,
         },
-        correlationId
+        correlationId,
       },
     };
   }
@@ -190,7 +193,7 @@ export const listAllEvaluation = async (
           totalPages: cacheRes.totalPages,
         },
         metadata: cacheRes.metadata,
-        correlationId
+        correlationId,
       },
     };
   }
@@ -230,7 +233,7 @@ export const listAllEvaluation = async (
         totalPages,
       },
       metadata: metaData,
-      correlationId
+      correlationId,
     },
   };
 };
@@ -269,9 +272,9 @@ export const deleteEvaluation = async (id: string, correlationId: string) => {
     singleKey: undefined,
     patternKey: `cedarrise:capacity:*`,
     event: "DELETE CAPACITY EVALUATION RECORD",
-    correlationId
+    correlationId,
   });
-  
+
   return {
     code: 200,
     message: "Outreach deleted successfully",

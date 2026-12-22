@@ -98,12 +98,14 @@ flowchart LR
 ## Usage
 
 ### Prerequisites
-- Node.js 24+ and `pnpm`
+
+- Node.js 26 (see `.nvmrc`) and `pnpm`
 - Docker and Docker Compose
 
 ### Setup
 
 1. Clone the repository and install dependencies:
+
    ```bash
    git clone https://github.com/cedarrise-organization/backend.git
    cd backend
@@ -113,11 +115,13 @@ flowchart LR
 2. Create a `.env` file from the provided example and fill in your credentials (PostgreSQL, Redis, Cloudinary, Paystack, Brevo, etc.).
 
 3. Start PostgreSQL and Redis using Docker:
+
    ```bash
    docker compose up -d cedarrise-postgres-db cedarrise-redis
    ```
 
 4. Run database migrations and seed:
+
    ```bash
    pnpm db:push
    pnpm db:seed   # optional initial data
@@ -145,16 +149,19 @@ Subsequent requests will automatically include the cookie if using `-b cookies.t
 ### Example API Calls
 
 **Fetch Dashboard Cards**
+
 ```bash
 curl http://localhost:3000/api/v1/dashboard/cards -b cookies.txt
 ```
 
 **List ASH Students (paginated and filtered)**
+
 ```bash
 curl "http://localhost:3000/api/v1/forms/ash/registration?page=1&limit=25&status=pending" -b cookies.txt
 ```
 
 **Download Receipts CSV**
+
 ```bash
 curl -OJ http://localhost:3000/api/v1/general/download/receipts -b cookies.txt
 ```
@@ -163,23 +170,23 @@ Full API documentation is available in the [Bruno collection](./src/cedarrise-co
 
 ## Technologies Used
 
-| Technology        | Purpose                          | Link                                               |
-|-------------------|----------------------------------|----------------------------------------------------|
-| Node.js           | Runtime                          | https://nodejs.org                                 |
-| Express           | HTTP framework                   | https://expressjs.com                              |
-| TypeScript        | Language                         | https://www.typescriptlang.org                     |
-| PostgreSQL        | Primary database                 | https://www.postgresql.org                         |
-| Drizzle ORM       | Database toolkit                 | https://orm.drizzle.team                           |
-| Redis             | Caching & queue backend          | https://redis.io                                   |
-| BullMQ            | Job queues                       | https://bullmq.io                                  |
-| Zod               | Schema validation                | https://zod.dev                                    |
-| JSON Web Token    | Authentication                   | https://jwt.io                                     |
-| Cloudinary        | File uploads / CDN               | https://cloudinary.com                             |
-| Brevo             | Transactional email              | https://www.brevo.com                              |
-| Paystack          | Payment processing               | https://paystack.com                               |
-| EJS               | Email templating                 | https://ejs.co                                     |
-| json2csv          | CSV export                       | https://github.com/zemirco/json2csv                |
-| Docker            | Containerisation                 | https://www.docker.com                             |
+| Technology     | Purpose                 | Link                                |
+| -------------- | ----------------------- | ----------------------------------- |
+| Node.js        | Runtime                 | https://nodejs.org                  |
+| Express        | HTTP framework          | https://expressjs.com               |
+| TypeScript     | Language                | https://www.typescriptlang.org      |
+| PostgreSQL     | Primary database        | https://www.postgresql.org          |
+| Drizzle ORM    | Database toolkit        | https://orm.drizzle.team            |
+| Redis          | Caching & queue backend | https://redis.io                    |
+| BullMQ         | Job queues              | https://bullmq.io                   |
+| Zod            | Schema validation       | https://zod.dev                     |
+| JSON Web Token | Authentication          | https://jwt.io                      |
+| Cloudinary     | File uploads / CDN      | https://cloudinary.com              |
+| Brevo          | Transactional email     | https://www.brevo.com               |
+| Paystack       | Payment processing      | https://paystack.com                |
+| EJS            | Email templating        | https://ejs.co                      |
+| json2csv       | CSV export              | https://github.com/zemirco/json2csv |
+| Docker         | Containerisation        | https://www.docker.com              |
 
 ## Author
 

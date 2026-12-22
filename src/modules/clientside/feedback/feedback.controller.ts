@@ -18,11 +18,7 @@ export const sendFeedbackMailController = async (
   );
 
   try {
-    const info = await sendEmail(
-      env.CEDAR_EMAIL,
-      `Feedback submitted by ${email}`,
-      content,
-    );
+    const info = await sendEmail(env.CEDAR_EMAIL, `Feedback submitted by ${email}`, content);
 
     if (!info) {
       return res.status(500).json({

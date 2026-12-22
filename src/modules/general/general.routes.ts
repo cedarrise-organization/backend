@@ -25,7 +25,7 @@ import {
   uploadPhotosController,
   uploadGoogleFormController,
   getGoogleFormController,
-  getMetadataController
+  getMetadataController,
 } from "./general.controller.js";
 const router = express.Router();
 
@@ -35,7 +35,7 @@ router.get("/projects", authenticate(), authorize("read"), getProjectsController
 // Create a new project record and optionally upload a project banner/image to Cloudinary.
 router.post(
   "/projects",
-  generalLimiter, 
+  generalLimiter,
   upload.single("file"),
   authenticate(),
   authorize("read"),
@@ -103,9 +103,9 @@ router.post(
 );
 
 // GOOGLE-FORM UPLOADS
-// Get google form 
-router.get("/google-forms", getGoogleFormController)
-router.get("/metadata", authenticate(), authorize("read"), getMetadataController)
+// Get google form
+router.get("/google-forms", getGoogleFormController);
+router.get("/metadata", authenticate(), authorize("read"), getMetadataController);
 // Upload google form
 router.post(
   "/google-forms",

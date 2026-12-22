@@ -10,7 +10,7 @@ describe("example-feature-unit-test", () => {
 
   it("should return true", async () => {
     const result = await db.execute("SELECT 1");
-  
+
     expect(result.command).toBe("SELECT");
   });
 });

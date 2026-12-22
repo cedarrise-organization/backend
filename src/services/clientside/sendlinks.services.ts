@@ -6,7 +6,7 @@ import { sendEmail } from "../../utils/sendEmail.util.js";
 import {
   Sendlinkemailtype,
   Sendpwsemailtype,
-  Sendashonlinelinkemailtype
+  Sendashonlinelinkemailtype,
 } from "../../modules/clientside/sendlinks/sendlinks.schema.js";
 import { GENERAL_EVENTS } from "../../events/general.events.js";
 import { env } from "../../configs/env.config.js";
@@ -152,11 +152,7 @@ export const sendPartnerWithUsEmail = async (options: Sendpwsemailtype) => {
     { async: true },
   );
 
-  const info = await sendEmail(
-    env.CEDAR_EMAIL,
-    `${name} wants to Partner with us!`,
-    content,
-  );
+  const info = await sendEmail(env.CEDAR_EMAIL, `${name} wants to Partner with us!`, content);
 
   if (!info) {
     throw new Error("Partner With us Email was not sent");

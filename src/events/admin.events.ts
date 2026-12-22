@@ -67,7 +67,7 @@ appEvents.on(ADMIN_EVENTS.ASSIGN_ROLE, async (data) => {
 appEvents.on(ADMIN_EVENTS.ASSIGN_ROLE, async (data) => {
   try {
     const [user] = await db
-      .select({ name: users.name, email: users.email, })
+      .select({ name: users.name, email: users.email })
       .from(users)
       .where(eq(users.id, data.userId));
 

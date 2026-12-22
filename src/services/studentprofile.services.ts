@@ -647,42 +647,50 @@ export const tacotsStudentProfile = async (id: string, correlationId: string) =>
   }));
 
   // Build financial support totals
-  const totalTuitionPaid = (trackingRows.reduce((sum, t) => sum + (t.tuitionFeePaid ?? 0), 0)).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'NGN',
-  })
-  const totalResourcesSpent = (trackingRows.reduce((sum, t) => sum + (t.resourcesSpent ?? 0), 0)).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'NGN',
-  })
-  const totalSundriesSpent = (trackingRows.reduce((sum, t) => sum + (t.sundriesSpent ?? 0), 0)).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'NGN',
-  })
-  const totalAmountSpent = (trackingRows.reduce((sum, t) => sum + (t.totalAmountSpent ?? 0), 0)).toLocaleString('en-US', {
-    style: 'currency',
-    currency: 'NGN',
-  })
+  const totalTuitionPaid = trackingRows
+    .reduce((sum, t) => sum + (t.tuitionFeePaid ?? 0), 0)
+    .toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
+    });
+  const totalResourcesSpent = trackingRows
+    .reduce((sum, t) => sum + (t.resourcesSpent ?? 0), 0)
+    .toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
+    });
+  const totalSundriesSpent = trackingRows
+    .reduce((sum, t) => sum + (t.sundriesSpent ?? 0), 0)
+    .toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
+    });
+  const totalAmountSpent = trackingRows
+    .reduce((sum, t) => sum + (t.totalAmountSpent ?? 0), 0)
+    .toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
+    });
 
   const financialHistory = sortedTracking.map((t) => ({
     academicSession: t.academicSession,
     academicTerm: t.academicTerm,
     assessmentPeriod: t.assessmentPeriod,
-    tuitionFeePaid: (t.tuitionFeePaid).toLocaleString('en-US', {
-      style: 'currency',
-      currency: 'NGN',
+    tuitionFeePaid: t.tuitionFeePaid.toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
     }),
-    resourcesSpent: (t.resourcesSpent).toLocaleString('en-US', {
-      style: 'currency',
-      currency: 'NGN',
+    resourcesSpent: t.resourcesSpent.toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
     }),
-    sundriesSpent: (t.sundriesSpent).toLocaleString('en-US', {
-      style: 'currency',
-      currency: 'NGN',
+    sundriesSpent: t.sundriesSpent.toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
     }),
-    totalAmountSpent: (t.totalAmountSpent).toLocaleString('en-US', {
-      style: 'currency',
-      currency: 'NGN',
+    totalAmountSpent: t.totalAmountSpent.toLocaleString("en-US", {
+      style: "currency",
+      currency: "NGN",
     }),
     paymentEvidenceUrl: t.paymentEvidenceUrl,
     notes: t.financialNotes,

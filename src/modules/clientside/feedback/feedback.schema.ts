@@ -8,4 +8,4 @@ export const homeFeedbackSchema = z.object({
   }),
 });
 
-export type Homefeedback = z.infer<typeof homeFeedbackSchema>; 
+export type Homefeedback = z.infer<typeof homeFeedbackSchema>;
