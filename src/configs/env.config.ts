@@ -6,7 +6,9 @@ const nodeEnv = NodeEnvSchema.safeParse(process.env.NODE_ENV);
 
 // Only the database URL for the current NODE_ENV is required
 const dbUrlFor = (target: z.infer<typeof NodeEnvSchema>, name: string) =>
-  nodeEnv.success && nodeEnv.data === target ? z.string(`${name} is missing`) : z.string().optional();
+  nodeEnv.success && nodeEnv.data === target
+    ? z.string(`${name} is missing`)
+    : z.string().optional();
 
 const EnvSchema = z.object({
   NODE_ENV: NodeEnvSchema,

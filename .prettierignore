@@ -4,3 +4,5 @@ drizzle
 package-lock.json
 pnpm-lock.yaml
 src/cedarrise-collection
+docker-compose.yaml
+kvtables.md

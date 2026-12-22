@@ -21,13 +21,8 @@ export interface Notificationcandidate {
   title: string;
   message: string;
   severity: "low" | "medium" | "high" | "critical";
-  entityType:
-    | "ash"
-    | "volunteer"
-    | "tacots"
-    | "capacity_building"
-    | "administrative";
+  entityType: "ash" | "volunteer" | "tacots" | "capacity_building" | "administrative";
   dedupeKey: string;
   metadata?: string;
   expiresAt?: Date;
-};
+}

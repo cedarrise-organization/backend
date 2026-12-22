@@ -6,7 +6,7 @@ import {
   createBlog,
   updateBlog,
   deleteBlog,
-} from "../../../services/clientside/blog.services.js"
+} from "../../../services/clientside/blog.services.js";
 import { ValidationError } from "../../../lib/error.js";
 import { successResponse } from "../../../utils/responseHandler.js";
 

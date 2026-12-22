@@ -8,7 +8,7 @@ import {
   getOneOutreachController,
   listAllOutreachController,
   deleteOutreachController,
-  exportOutreachTrackerController
+  exportOutreachTrackerController,
 } from "./outreaches.controller.js";
 import {
   createOutreachTrackerSchema,
@@ -49,6 +49,11 @@ router.delete(
   deleteOutreachController,
 );
 // Download outreachTracker table
-router.get("/download/outreachtracker", authenticate(), authorize("read"), exportOutreachTrackerController);
+router.get(
+  "/download/outreachtracker",
+  authenticate(),
+  authorize("read"),
+  exportOutreachTrackerController,
+);
 
 export default router;

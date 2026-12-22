@@ -69,7 +69,12 @@ router.delete(
   deleteVolunteerController,
 );
 // Download volunteerRegistration table
-router.get("/download/volunteerregistration", authenticate(), authorize("read"), exportVolunteerRegistrationController);
+router.get(
+  "/download/volunteerregistration",
+  authenticate(),
+  authorize("read"),
+  exportVolunteerRegistrationController,
+);
 
 // Submit volunteer feedback form
 router.post(
@@ -103,6 +108,11 @@ router.delete(
   deleteVolunteerFeedbackController,
 );
 // Download volunteerFeedback table
-router.get("/download/volunteerfeedback", authenticate(), authorize("read"), exportVolunteerFeedbackController);
+router.get(
+  "/download/volunteerfeedback",
+  authenticate(),
+  authorize("read"),
+  exportVolunteerFeedbackController,
+);
 
 export default router;

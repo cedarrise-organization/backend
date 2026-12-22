@@ -34,7 +34,7 @@ worker.on("completed", (job) => {
   logger.info(`Job completed-> Deleted asset successfully`, {
     jobId: job.id,
     assetOwner: job.data.ownerId,
-    correlationId: job.data.correlationId
+    correlationId: job.data.correlationId,
   });
 });
 

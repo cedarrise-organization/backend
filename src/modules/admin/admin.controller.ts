@@ -52,7 +52,10 @@ export const roleActionController = async (req: Request, res: Response, next: Ne
 export const createUserController = async (req: Request, res: Response, next: NextFunction) => {
   const { name, email, password, department } = req.body;
   try {
-    const response = await createUser({ name, email, password, department },  (req as any).correlationId);
+    const response = await createUser(
+      { name, email, password, department },
+      (req as any).correlationId,
+    );
     return successResponse(res, response.code, response.message, response.data, {
       correlationId: (req as any).correlationId,
     });

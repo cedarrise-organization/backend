@@ -54,7 +54,7 @@ export const donateQuerySchema = z.object({
 export const donateParamsSchema = z.object({
   params: z.object({
     id: z.uuid("Invalid ID"),
-  })
-})
+  }),
+});
 
 // create custom types for request bodies with enums

@@ -20,7 +20,7 @@ appEvents.on(DELETE_EVENTS.DELETE_CACHE, async (data) => {
       singleKey: data.singleKey,
       patternKey: data.patternKey,
       event: data.event,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   } catch (error: any) {
     logger.error("failure. cache **if any** was not removed", {
@@ -28,7 +28,7 @@ appEvents.on(DELETE_EVENTS.DELETE_CACHE, async (data) => {
       singleKey: data.singleKey,
       patternKey: data.patternKey,
       event: data.event,
-      correlationId: data.correlationId
+      correlationId: data.correlationId,
     });
   }
 });

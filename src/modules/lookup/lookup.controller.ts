@@ -73,7 +73,13 @@ export const tacotsProfileDropdownController = async (
 ) => {
   const { page, limit, orderBy, search } = req.qtransformed;
   try {
-    const response = await tacotsProfileDropdown(page, limit, orderBy, search, (req as any).correlationId);
+    const response = await tacotsProfileDropdown(
+      page,
+      limit,
+      orderBy,
+      search,
+      (req as any).correlationId,
+    );
     return successResponse(res, response.code, response.message, response.data, response.meta);
   } catch (err) {
     next(err);
@@ -87,7 +93,13 @@ export const ashProfileDropdownController = async (
 ) => {
   const { page, limit, orderBy, search } = req.qtransformed;
   try {
-    const response = await ashProfileDropdown(page, limit, orderBy, search, (req as any).correlationId);
+    const response = await ashProfileDropdown(
+      page,
+      limit,
+      orderBy,
+      search,
+      (req as any).correlationId,
+    );
     return successResponse(res, response.code, response.message, response.data, response.meta);
   } catch (err) {
     next(err);

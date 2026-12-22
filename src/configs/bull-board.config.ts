@@ -9,7 +9,7 @@ const serverAdapter = new ExpressAdapter();
 serverAdapter.setBasePath("/api/v1/queues");
 
 createBullBoard({
-  queues: [ 
+  queues: [
     // new BullMQAdapter(featureQueue ),
     new BullMQAdapter(deleteAssetQueue),
   ],

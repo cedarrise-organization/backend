@@ -13,7 +13,7 @@ export const ashCarousel = async (max: number, correlationId: string) => {
       data: cacheRes,
       meta: {
         numberOfPhotos: max,
-        correlationId
+        correlationId,
       },
     };
   }
@@ -30,7 +30,7 @@ export const ashCarousel = async (max: number, correlationId: string) => {
     data: ashPhotos,
     meta: {
       numberOfPhotos: max,
-      correlationId
+      correlationId,
     },
   };
 };
@@ -47,7 +47,7 @@ export const tacotsCarousel = async (max: number, correlationId: string) => {
       data: cacheRes,
       meta: {
         numberOfPhotos: max,
-        correlationId
+        correlationId,
       },
     };
   }
@@ -64,7 +64,7 @@ export const tacotsCarousel = async (max: number, correlationId: string) => {
     data: tacotsPhotos,
     meta: {
       numberOfPhotos: max,
-      correlationId
+      correlationId,
     },
   };
 };
@@ -81,7 +81,7 @@ export const outreachCarousel = async (max: number, correlationId: string) => {
       data: cacheRes,
       meta: {
         numberOfPhotos: max,
-        correlationId
+        correlationId,
       },
     };
   }
@@ -101,7 +101,7 @@ export const outreachCarousel = async (max: number, correlationId: string) => {
     data: outreachPhotos,
     meta: {
       numberOfPhotos: max,
-      correlationId
+      correlationId,
     },
   };
 };
@@ -118,7 +118,7 @@ export const capacityCarousel = async (max: number, correlationId: string) => {
       data: cacheRes,
       meta: {
         numberOfPhotos: max,
-        correlationId
+        correlationId,
       },
     };
   }
@@ -138,7 +138,7 @@ export const capacityCarousel = async (max: number, correlationId: string) => {
     data: capacityPhotos,
     meta: {
       numberOfPhotos: max,
-      correlationId
+      correlationId,
     },
   };
 };

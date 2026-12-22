@@ -42,7 +42,7 @@ export const createOutreach = async (options: OutreachtrackerbodyType, correlati
     singleKey: undefined,
     patternKey: `cedarrise:outreaches:*`,
     event: "DELETE OUTREACH TRACKER FORM",
-    correlationId
+    correlationId,
   });
 
   return {
@@ -102,7 +102,7 @@ export const listOutreaches = async (
   orderBy: string,
   search: string,
   sortBy: keyof typeof sortMap,
-  correlationId: string
+  correlationId: string,
 ) => {
   // search
   if (search) {
@@ -141,7 +141,7 @@ export const listOutreaches = async (
           limit,
           totalPages,
         },
-        correlationId
+        correlationId,
       },
     };
   }
@@ -161,7 +161,7 @@ export const listOutreaches = async (
           totalPages: cacheRes.totalPages,
         },
         metadata: cacheRes.metadata,
-        correlationId
+        correlationId,
       },
     };
   }
@@ -201,7 +201,7 @@ export const listOutreaches = async (
         totalPages,
       },
       metadata: metaData,
-      correlationId
+      correlationId,
     },
   };
 };
@@ -237,7 +237,7 @@ export const deleteOutreach = async (id: string, correlationId: string) => {
     singleKey: undefined,
     patternKey: `cedarrise:outreaches:*`,
     event: "DELETE OUTREACH RECORD",
-    correlationId
+    correlationId,
   });
 
   return {

@@ -505,7 +505,7 @@ export const deleteVolunteerFeedback = async (id: string, correlationId: string)
     singleKey: undefined,
     patternKey: `cedarrise:volunteer:feedback:*`,
     event: "DELETE VOLUNTEER FEEDBACK RECORD",
-    correlationId
+    correlationId,
   });
 
   return {

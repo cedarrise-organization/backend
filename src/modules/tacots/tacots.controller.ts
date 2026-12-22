@@ -871,26 +871,29 @@ export const submitTacotsExitController = async (
     submissionDate,
   } = req.body;
   try {
-    const response = await submitTacotsExit({
-      studentId,
-      schoolAttendedDuringProgram,
-      yearOfExit,
-      exitReason,
-      highestEducationAttained,
-      currentStatus,
-      higherInstitutionName,
-      higherInstitutionCity,
-      higherInstitutionState,
-      employmentType,
-      vocationalSkill,
-      newSchoolName,
-      completedSecondaryElsewhere,
-      programImpactDescription,
-      programImpactRating,
-      additionalSituationInfo,
-      completedBy,
-      submissionDate,
-    }, (req as any).correlationId);
+    const response = await submitTacotsExit(
+      {
+        studentId,
+        schoolAttendedDuringProgram,
+        yearOfExit,
+        exitReason,
+        highestEducationAttained,
+        currentStatus,
+        higherInstitutionName,
+        higherInstitutionCity,
+        higherInstitutionState,
+        employmentType,
+        vocationalSkill,
+        newSchoolName,
+        completedSecondaryElsewhere,
+        programImpactDescription,
+        programImpactRating,
+        additionalSituationInfo,
+        completedBy,
+        submissionDate,
+      },
+      (req as any).correlationId,
+    );
     return successResponse(res, response.code, response.message, response.data, response.meta);
   } catch (error) {
     next(error);
@@ -899,7 +902,14 @@ export const submitTacotsExitController = async (
 export const listTacotsExitController = async (req: Request, res: Response, next: NextFunction) => {
   const { page, limit, orderBy, search, sortBy } = req.qtransformed;
   try {
-    const response = await listTacotsExit(page, limit, orderBy, search, sortBy, (req as any).correlationId);
+    const response = await listTacotsExit(
+      page,
+      limit,
+      orderBy,
+      search,
+      sortBy,
+      (req as any).correlationId,
+    );
     return successResponse(res, response.code, response.message, response.data, response.meta);
   } catch (error) {
     next(error);
@@ -909,7 +919,9 @@ export const getTacotsExitController = async (req: Request, res: Response, next:
   const id = (req as any).params.id.toString();
   try {
     const response = await getTacotsExit(id);
-    return successResponse(res, response.code, response.message, response.data, {correlationId: (req as any).correlationId});
+    return successResponse(res, response.code, response.message, response.data, {
+      correlationId: (req as any).correlationId,
+    });
   } catch (error) {
     next(error);
   }

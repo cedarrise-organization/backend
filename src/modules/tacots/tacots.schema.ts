@@ -698,7 +698,13 @@ export const tacotsExitQuerySchema = z.object({
     sortBy: z.preprocess(
       (v) => (v === "" ? undefined : v),
       z
-        .enum(["schoolAttendedDuringProgram", "yearOfExit", "exitReason", "highestEducationAttained", "createdAt"])
+        .enum([
+          "schoolAttendedDuringProgram",
+          "yearOfExit",
+          "exitReason",
+          "highestEducationAttained",
+          "createdAt",
+        ])
         .default("createdAt"),
     ),
   }),

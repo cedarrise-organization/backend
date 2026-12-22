@@ -40,7 +40,6 @@ router.get("/", async (req: Request, res: Response, next: NextFunction) => {
   });
 });
 
-
 router.get("/live", (req: Request, res: Response, next: NextFunction) => {
   return successResponse(res, 200, "online", null, {
     status: "ok",

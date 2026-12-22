@@ -147,7 +147,9 @@ export const uploadPhotosController = async (req: Request, res: Response, next: 
   const files = req.files as Express.Multer.File[];
   try {
     const response = await uploadPhotos(files, folder);
-    return successResponse(res, response.code, response.message, null, {correlationId: (req as any).correlationId});
+    return successResponse(res, response.code, response.message, null, {
+      correlationId: (req as any).correlationId,
+    });
   } catch (err) {
     next(err);
   }
@@ -162,7 +164,9 @@ export const uploadGoogleFormController = async (
   const { url, title, deadline, description } = req.body;
   try {
     const response = await uploadGoogleForm(url, title, deadline, description);
-    return successResponse(res, response.code, response.message, response.data, {correlationId: (req as any).correlationId});
+    return successResponse(res, response.code, response.message, response.data, {
+      correlationId: (req as any).correlationId,
+    });
   } catch (err) {
     next(err);
   }
@@ -170,7 +174,9 @@ export const uploadGoogleFormController = async (
 export const getGoogleFormController = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const response = await getGoogleForm();
-    return successResponse(res, response.code, response.message, response.data, {correlationId: (req as any).correlationId});
+    return successResponse(res, response.code, response.message, response.data, {
+      correlationId: (req as any).correlationId,
+    });
   } catch (err) {
     next(err);
   }
@@ -180,7 +186,9 @@ export const getGoogleFormController = async (req: Request, res: Response, next:
 export const getMetadataController = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const response = await getMetadata();
-    return successResponse(res, response.code, response.message, response.data, {correlationId: (req as any).correlationId});
+    return successResponse(res, response.code, response.message, response.data, {
+      correlationId: (req as any).correlationId,
+    });
   } catch (err) {
     next(err);
   }

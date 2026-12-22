@@ -25,13 +25,13 @@ export const verifyPaystackHook = async (req: Request, res: Response, next: Next
 
   next();
 
-// ALTERNATIVELY USE timingSafeEqual TO PREVENT TIMING ATTACKS
-//   const provided = Buffer.from(signature, "hex");
-//   const expected = Buffer.from(hash, "hex");
+  // ALTERNATIVELY USE timingSafeEqual TO PREVENT TIMING ATTACKS
+  //   const provided = Buffer.from(signature, "hex");
+  //   const expected = Buffer.from(hash, "hex");
 
-//   if (provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
-//     return res.status(401).json({ error: "Invalid signature" });
-//   }
+  //   if (provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
+  //     return res.status(401).json({ error: "Invalid signature" });
+  //   }
 
-//   next();
+  //   next();
 };

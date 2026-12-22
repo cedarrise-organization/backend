@@ -196,7 +196,7 @@ export const coordinatedRefresh = async (
   if (existing) return existing;
 
   const promise = refresh(refreshToken, correlationId, userAgent)
-     .then((result) => {
+    .then((result) => {
       recentlyCompleted.set(refreshToken, { result, expiresAt: Date.now() + GRACE_MS });
       setTimeout(() => recentlyCompleted.delete(refreshToken), GRACE_MS).unref();
       return result;
