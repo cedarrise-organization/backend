@@ -21,7 +21,9 @@
 		"db:gen-mig": "drizzle-kit generate && drizzle-kit migrate",
 		"test": "vitest run --config vitest.config.ts",
 		"test:watch": "vitest --config vitest.config.ts",
-		"test:coverage": "vitest run --coverage --config vitest.config.ts"
+		"test:coverage": "vitest run --coverage --config vitest.config.ts",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
 	"repository": {
 		"type": "git",
@@ -81,6 +83,7 @@
 		"@types/pg": "8.20.0",
 		"@types/supertest": "^7.2.1",
 		"@vitest/coverage-v8": "4.1.5",
+		"prettier": "3.10.3",
 		"supertest": "^7.2.2",
 		"typescript": "5.9.3",
 		"vitest": "4.1.5"
