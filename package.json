@@ -23,7 +23,8 @@
     "test:watch": "vitest --config vitest.config.ts",
     "test:coverage": "vitest run --coverage --config vitest.config.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky || true"
   },
   "repository": {
     "type": "git",
@@ -69,6 +70,9 @@
     "winston": "3.19.0",
     "zod": "4.3.6"
   },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
+  },
   "devDependencies": {
     "@types/cookie-parser": "1.4.10",
     "@types/cors": "2.8.19",
@@ -83,6 +87,8 @@
     "@types/pg": "8.20.0",
     "@types/supertest": "^7.2.1",
     "@vitest/coverage-v8": "4.1.5",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
     "prettier": "3.10.3",
     "supertest": "^7.2.2",
     "typescript": "5.9.3",
