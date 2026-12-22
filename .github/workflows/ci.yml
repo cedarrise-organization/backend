@@ -1,47 +1,84 @@
-# # This workflow will do a clean installation of node dependencies, cache/restore them and runs tests across different versions of node
-# # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs
+name: CI
 
-# name: Node.js CI
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
 
-# on:
-#   push:
-#     branches: [ "main" ]
+permissions:
+  contents: read
 
-#   pull_request:
-#     branches: [ "main" ]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
 
-# jobs:
-#   test:
-#     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cedar_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cedar_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
-#     env: 
-#       PG_DATABASE_TEST_URL: ${{ secrets.PG_DATABASE_TEST_URL }}
-#       PG_DATABASE_DEV_URL: ${{ secrets.PG_DATABASE_TEST_URL }}
-#       PG_DATABASE_PROD_URL: ${{ secrets.PG_DATABASE_TEST_URL}}
-#       JWT_ACCESS_SECRET: ci-access-secret-at-least-thirty-two-characters 
-#       JWT_REFRESH_SECRET: ci-refresh-secret-at-least-thirty-two-characters 
-#       NODE_ENV: test
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
-#     strategy:
-#       matrix:
-#         node-version: [lts/*]
+    # Dummy values satisfy src/configs/env.config.ts; no test calls these services
+    env:
+      NODE_ENV: test
+      PG_DATABASE_TEST_URL: postgresql://postgres:postgres@localhost:5432/cedar_test
+      REDIS_TEST_URL: redis://localhost:6379
+      REDIS_HOST: localhost
+      REDIS_PORT: "6379"
+      JWT_ACCESS_SECRET: ci-access-secret
+      JWT_REFRESH_SECRET: ci-refresh-secret
+      BREVO_API_KEY: ci-brevo-key
+      BREVO_EMAIL: ci@example.com
+      LOGOURL: https://example.com/logo.png
+      CEDAR_EMAIL: ci@example.com
+      DEV_EMAIL: ci@example.com
+      FRONTEND_BASEURL: http://localhost:3002
+      PAYSTACK_BASE_URL: https://api.paystack.co
+      PAYSTACK_API_KEY: ci-paystack-key
+      PAYSTACK_CALLBACK: http://localhost:3002/donate/callback
+      PAYSTACK_POST_DONATION_REDIRECT_URL: http://localhost:3002
+      CLOUDINARY_NAME: ci-cloud
+      CLOUDINARY_KEY: ci-cloudinary-key
+      CLOUDINARY_SECRET: ci-cloudinary-secret
 
-#     steps:
-#     - uses: actions/checkout@v4 # official Github Action that clones (checks out) your repo onto the runner/github server, making your project files available
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
 
-#     - name: Use Node.js ${{ matrix.node-version }}
-#       uses: actions/setup-node@v4
-#       with:
-#         node-version: ${{ matrix.node-version }}
-#         cache: 'npm'
-    
-#     - name: Install dependencies 
-#       run: npm ci
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
 
-#     # - name: Run migrations
-      
-#     - name: seed database
-#       run:  npm run db:seed:ci
+      - name: Install dependencies
+        run: npm ci
 
-#     - name: Run tests if test script is present
-#       run:  npm test --if-present
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Run tests
+        run: npm test --if-present
