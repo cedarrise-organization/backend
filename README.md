@@ -98,7 +98,7 @@ flowchart LR
 ## Usage
 
 ### Prerequisites
-- Node.js 24+ and `pnpm`
+- Node.js 26 (see `.nvmrc`) and `pnpm`
 - Docker and Docker Compose
 
 ### Setup
