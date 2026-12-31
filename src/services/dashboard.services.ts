@@ -41,6 +41,7 @@ import {
 import { impactMetrics } from "../db/models/general.js";
 import db from "../db/db.js";
 import { invalidateCache } from "../utils/cache.util.js";
+import { estimateVolunteers } from "../utils/dashboard.util.js";
 import { notifications } from "../db/models/dashboard.js";
 import { cacheGet, CACHE_TTL, cacheSet, cacheDel } from "../lib/cache.js";
 import { Dataset, Linedata, Notificationcandidate } from "../types/dashboard.js";
@@ -265,10 +266,9 @@ export const getCards = async () => {
   const capacityBuilding = {
     participantsImpacted: Number(capacityParticipantsImpacted?.value ?? 0),
     organizationsPartneredWith: Number(capacityOrganizationsPartneredWith?.value ?? 0),
-    volunteersEngaged: Number(
-      (capacityVolunteersEngaged?.value ?? 0) +
-        ((capacityVolunteersEngaged?.value ?? 0) -
-          (capacityVolunteersEngagedMaxTwo?.secondHighest ?? 0)),
+    volunteersEngaged: estimateVolunteers(
+      capacityVolunteersEngaged?.value,
+      capacityVolunteersEngagedMaxTwo?.secondHighest,
     ),
     workshopsConducted: Number(capacityWorkshopsConducted?.value ?? 0),
   };
@@ -276,9 +276,9 @@ export const getCards = async () => {
     communitiesEngaged: Number(outreachesCommunitiesEngaged?.value ?? 0),
     beneficiariesReached: Number(outreachesBeneficiariesReached?.value ?? 0),
     partners: Number(regularPartners?.value ?? 0), // STILL NOT THE BEST METHOD OF DERIVATION BEING USED
-    volunteers: Number(
-      (outreachesVolunteers?.value ?? 0) +
-        ((outreachesVolunteers?.value ?? 0) - (outreachesVolunteersMaxTwo?.secondHighest ?? 0)),
+    volunteers: estimateVolunteers(
+      outreachesVolunteers?.value,
+      outreachesVolunteersMaxTwo?.secondHighest,
     ),
     outreachEvents: Number(outreachesOutreachEvents?.value ?? 0),
   };
