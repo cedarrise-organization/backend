@@ -28,7 +28,7 @@ export const volunteerRegistrationBody = z.object({
   state: nigerianStateSchema,
   occupation: optionalTextSchema,
   highestEducation: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z
       .enum(["SECONDARY SCHOOL", "DIPLOMA / CERTIFICATE", "UNDERGRADUATE", "POSTGRADUATE", "OTHER"])
       .optional(),
@@ -79,17 +79,17 @@ export const volunteerRegistrationBody = z.object({
     z.array(z.enum(["WEEKDAYS", "WEEKENDS", "OCCASIONAL EVENTS", "FLEXIBLE"])),
   ),
   commitmentDuration: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["3 MONTHS", "6 MONTHS", "1 YEAR", "MORE THAN 1 YEAR"]).optional(),
   ),
   ashSaturdayAvailability: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z
       .enum(["EVERY SATURDAY", "TWO SATURDAYS A MONTH", "ONE SATURDAY A MONTH", "OCCASIONALLY"])
       .optional(),
   ),
   ashAcademicArea: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["LITERACY (READING & WRITING)", "NUMERACY (MATHEMATICS)", "BOTH"]).optional(),
   ),
   ashExtracurricular: z.preprocess(
@@ -138,7 +138,7 @@ export const volunteerRegistrationQuerySchema = z.object({
     ...baseQueryBody,
     status: statusSchema,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "firstName",
@@ -176,7 +176,7 @@ export const volunteerFeedbackBody = z.object({
   ]),
   specificProgramDetails: optionalTextSchema,
   volunteerDuration: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["< 3 MONTHS", "3-6 MONTHS", "6 MONTHS-1 YEAR", "> 1 YEAR"]).optional(),
   ),
   overallExperienceRating: rating1To5Schema,
@@ -184,7 +184,7 @@ export const volunteerFeedbackBody = z.object({
   teamSupportRating: rating1To5Schema,
   organizationRating: rating1To5Schema,
   programMadeImpact: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES - VERY STRONG", "YES - SOME", "NOT SURE", "NO"]).optional(),
   ),
   waysProgramHelped: z.preprocess(
@@ -233,7 +233,7 @@ export const volunteerFeedbackBody = z.object({
       .optional(),
   ),
   skillsDeveloped: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES", "SOMEWHAT", "NO"]).optional(),
   ),
   skillsGained: z.preprocess(
@@ -263,11 +263,11 @@ export const volunteerFeedbackBody = z.object({
   challengesExperienced: optionalTextSchema,
   improvementSuggestions: optionalTextSchema,
   continueVolunteering: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES", "MAYBE", "NO"]).optional(),
   ),
   wouldRecommend: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES", "MAYBE", "NO"]).optional(),
   ),
   additionalComments: optionalTextSchema,

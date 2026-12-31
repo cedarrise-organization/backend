@@ -64,16 +64,16 @@ export const capacityBuildingEvaluationBody = z.object({
   budgetAllocated: optionalTextSchema,
   budgetUtilized: optionalTextSchema,
   wereResourcesAdequate: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["yes", "no"]).optional(),
   ),
   inadequateResourcesExplanation: optionalTextSchema,
   overallSuccess: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["Poor", "Fair", "Good", "Very Good", "Excellent"]).optional(),
   ),
   recommendTheProgram: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["yes", "no"]).optional(),
   ),
   improvementSuggestions: optionalTextSchema,
@@ -100,7 +100,7 @@ export const capacityBuildingEvaluationQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "programName",

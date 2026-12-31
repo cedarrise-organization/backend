@@ -75,7 +75,7 @@ export const tacotsRecommendationBody = z.object({
   guardianName: optionalTextSchema,
   guardianPhone: optionalTextSchema,
   guardianRelationship: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z
       .enum(["GRANDPARENT", "AUNT/UNCLE", "SIBLING", "RELATION", "COMMUNITY GUARDIAN", "OTHER"])
       .optional(),
@@ -212,7 +212,7 @@ export const tacotsRecommendationQuerySchema = z.object({
     ...baseQueryBody,
     status: adminStatusSchema,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum(["firstName", "surname", "gender", "schoolName", "lastClass", "createdAt"])
         .default("createdAt"),
@@ -295,11 +295,11 @@ export const tacotsFeedbackBody = z.object({
     "NOT SURE",
   ]),
   academicImprovementNoticed: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES - SIGNIFICANT", "YES - SOME", "NO NOTICEABLE CHANGE", "NOT SURE"]).optional(),
   ),
   attitudeChangeNoticed: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES - VERY POSITIVE", "SOME IMPROVEMENT", "NO CHANGE", "NOT SURE"]).optional(),
   ),
   parentSatisfactionRating: rating1To5Schema.optional(),
@@ -509,7 +509,7 @@ export const tacotsOnboardingQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "onboardingDate",
@@ -611,7 +611,7 @@ export const tacotsTrackingQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "academicSession",
@@ -654,7 +654,7 @@ export const tacotsExitBody = z.object({
   higherInstitutionState: optionalTextSchema,
   employmentType: optionalTextSchema,
   vocationalSkill: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z
       .enum([
         "TAILORING / FASHION DESIGN",
@@ -670,7 +670,7 @@ export const tacotsExitBody = z.object({
   ),
   newSchoolName: optionalTextSchema,
   completedSecondaryElsewhere: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES", "NO", "CURRENTLY STUDYING", "NOT SURE"]).optional(),
   ),
   programImpactDescription: optionalTextSchema,
@@ -696,7 +696,7 @@ export const tacotsExitQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "schoolAttendedDuringProgram",
