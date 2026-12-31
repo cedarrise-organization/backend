@@ -134,7 +134,7 @@ export const ashStudentQuerySchema = z.object({
     ...baseQueryBody,
     status: statusSchema,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "firstName",
@@ -221,11 +221,11 @@ export const ashProgramFeedbackBody = z.object({
   parentPhone: optionalTextSchema,
   childBenefited: z.enum(["YES - GREATLY", "YES - SOMEWHAT", "NOT SURE", "NO"]),
   academicImprovementNoticed: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES - SIGNIFICANT", "YES - SOME", "NO NOTICEABLE CHANGE", "NOT SURE"]).optional(),
   ),
   confidenceBehaviorChange: z.preprocess(
-    (v) => (v === "" ? undefined : v),
+    (v) => (v === "" || v === "undefined" ? undefined : v),
     z.enum(["YES - VERY POSITIVE", "SOME IMPROVEMENT", "NO CHANGE", "NOT SURE"]).optional(),
   ),
   mostValuableAspects: z.preprocess(
@@ -327,7 +327,7 @@ export const ashTermlyTrackingQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum(["academicSession", "term", "schoolName", "mentorName", "createdAt"])
         .default("createdAt"),
@@ -467,7 +467,7 @@ export const ashExitQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "ageAtExit",

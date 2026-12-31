@@ -52,7 +52,7 @@ export const outreachTrackerQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "outreachStartDate",

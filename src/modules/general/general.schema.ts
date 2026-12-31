@@ -30,7 +30,10 @@ export const projectsSchema = z.object({
 
 export const projectStatusSchema = z.object({
   query: z.object({
-    status: z.preprocess((v) => (v === "" ? undefined : v), z.enum(["ongoing", "completed"])),
+    status: z.preprocess(
+      (v) => (v === "" || v === "undefined" ? undefined : v),
+      z.enum(["ongoing", "completed"]),
+    ),
   }),
   params: z.object({
     id: z.uuid("Invalid ID"),
@@ -60,7 +63,7 @@ export const receiptsQuerySchema = z.object({
   query: z.object({
     ...baseQueryBody,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z.enum(["name", "amount", "description", "uploadedBy", "createdAt"]).default("createdAt"),
     ),
   }),
@@ -69,7 +72,7 @@ export const receiptsQuerySchema = z.object({
 export const gallerySchema = z.object({
   query: z.object({
     folder: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z.enum(["ASH", "OUTREACHES", "CAPACITY_BUILDING"]).default("ASH"),
     ),
   }),

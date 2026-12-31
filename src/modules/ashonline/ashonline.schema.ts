@@ -144,7 +144,7 @@ export const ashOnlineRegistrationQuerySchema = z.object({
     ...baseQueryBody,
     status: statusSchema,
     sortBy: z.preprocess(
-      (v) => (v === "" ? undefined : v),
+      (v) => (v === "" || v === "undefined" ? undefined : v),
       z
         .enum([
           "childFirstName",
